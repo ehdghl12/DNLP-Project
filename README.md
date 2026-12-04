@@ -6,9 +6,9 @@
 비교 모델은 다음과 같습니다.
 * Baseline A | 두 문장의 어절 집합 간 Jaccard 유사도로 판정 
 * GRU-B | 원래 어순을 유지한 BPE 입력과 문장 간 토큰 대응을 활용하는 GRU 
-* GRU-C | 같은 BPE 어휘와 GRU 구조를 사용하고, 각 문장의 어절을 문자열 순서로 정렬 
+* GRU-C | 같은 BPE 어휘와 GRU 구조를 사용하고, 각 문장의 어절을 문자열 순서로 정렬
 
-두 GRU 모델은 시드 `42`로 각각 6에폭을 학습했습니다. Baseline A의 판정 임계값과 두 GRU의 체크포인트는 검증 데이터의 Macro-F1을 기준으로 선택했습니다. 모델 설정과 실행 순서는 [experiment_config.json](experiment_config.json)에 기록했습니다.
+`seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](experiment_config.json)
 
 ## 2. 사용한 데이터세트, 다운로드 방법
 
