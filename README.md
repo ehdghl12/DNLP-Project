@@ -8,7 +8,7 @@
 * GRU-B | 원래 어순을 유지한 BPE 입력과 문장 간 토큰 대응을 활용하는 GRU 
 * GRU-C | 같은 BPE 어휘와 GRU 구조를 사용하고, 각 문장의 어절을 문자열 순서로 정렬
 
-`seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](core/experiment_config.json)
+`seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](Core/experiment_config.json)
 
 ## DataSet
 [PAWS-X](https://github.com/google-research-datasets/paws/tree/master/pawsx)의 한국어 분할(`ko`)
@@ -43,13 +43,13 @@ python evaluate_final_gru.py
 ```
 
 - `prepare_data.py`는 원본을 정제하여 `paws-x-ko/processed/`에 학습·검증·테스트 데이터를 저장합니다.
-- `build_vocab.py`는 띄어쓰기 기반 [vocab.json](core/vocab.json)을, `build_subword_vocab.py`는 최종 GRU용 [subword_tokenizer.json](core/subword_tokenizer.json)을 생성합니다. 두 어휘 모두 학습 분할에서 구축합니다.
+- `build_vocab.py`는 띄어쓰기 기반 [vocab.json](Core/vocab.json)을, `build_subword_vocab.py`는 최종 GRU용 [subword_tokenizer.json](Core/subword_tokenizer.json)을 생성합니다. 두 어휘 모두 학습 분할에서 구축합니다.
 - `run_experiments.py train`은 Baseline A의 임계값을 저장하고 GRU-B와 GRU-C를 학습합니다.
-- 최종 체크포인트는 `model_results/gru_b.pt`와 `model_results/gru_c.pt`에 생성됩니다. `evaluate_final_gru.py`가 저장된 모델을 불러와 [주 실험 비교표](core/model_results/final_gru_comparison.md)를 갱신합니다.
+- 최종 체크포인트는 `model_results/gru_b.pt`와 `model_results/gru_c.pt`에 생성됩니다. `evaluate_final_gru.py`가 저장된 모델을 불러와 [주 실험 비교표](Core/model_results/final_gru_comparison.md)를 갱신합니다.
 
 ### 새 문장 쌍 예측
 
-직접 만든 [입력 5쌍](core/paws-x-ko/new_input_pairs.tsv)을 Baseline A, GRU-B, GRU-C로 예측하고 실행 결과를 저장합니다.
+직접 만든 [입력 5쌍](Core/paws-x-ko/new_input_pairs.tsv)을 Baseline A, GRU-B, GRU-C로 예측하고 실행 결과를 저장합니다.
 
 ```sh
 python predict_new_pairs.py > model_results/new_input_predictions.tsv
@@ -73,6 +73,6 @@ python run_experiments.py predict '학교는 늦은 밤에 문을 닫는다.' '�
 
 원래 어순을 유지한 GRU-B는 어절을 정렬한 GRU-C보다 Accuracy가 4.82%p, Macro-F1이 7.06%p 높았습니다. 어절 겹침이 높은 의미 불일치 24쌍 중 GRU-B는 12쌍을 맞혔고, Baseline A와 GRU-C는 각각 0쌍을 맞혔습니다.
 
-- [상세 평가 결과와 혼동 행렬](core/model_results/evaluation_results.json)
-- [테스트 오답 10개 분석](core/model_results/error_analysis.md)
-- [새 입력 5개의 예측 결과](core/model_results/new_input_predictions.tsv)
+- [상세 평가 결과와 혼동 행렬](Core/model_results/evaluation_results.json)
+- [테스트 오답 10개 분석](Core/model_results/error_analysis.md)
+- [새 입력 5개의 예측 결과](Core/model_results/new_input_predictions.tsv)
