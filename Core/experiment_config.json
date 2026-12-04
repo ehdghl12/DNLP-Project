@@ -1,0 +1,69 @@
+{
+  "dataset": "google-research-datasets/paws-x/ko",
+  "pair_counts": {
+    "train": 46972,
+    "validation": 1939,
+    "test": 1969
+  },
+  "label_meaning": {
+    "0": "different",
+    "1": "equivalent"
+  },
+  "vocabularies": {
+    "whitespace_min_frequency": 2,
+    "bpe_min_merge_frequency": 2,
+    "bpe_size": 16000,
+    "pad_id": 0,
+    "unk_id": 1
+  },
+  "baseline": {
+    "method": "Jaccard similarity",
+    "threshold": 0.3888888888888889
+  },
+  "gru": {
+    "train_pairs": 46972,
+    "seed": 42,
+    "epochs": 6,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "decision_threshold": 0.5,
+    "model": {
+      "vocab_size": 16000,
+      "embedding_dim": 64,
+      "hidden_dim": 64,
+      "dropout": 0.2
+    },
+    "tokenizer_sha256": "ee6834a1fd79cd2d052fc716d12a0f6ac99eed9307b3e4273ad89a797c25dd11",
+    "word_orders": {
+      "B": "original",
+      "C": "sorted"
+    },
+    "high_overlap_threshold": 0.8,
+    "checkpoint_selection": "Highest validation Macro-F1, earliest epoch on a tie",
+    "checkpoints": {
+      "B": "model_results/gru_b.pt",
+      "C": "model_results/gru_c.pt"
+    }
+  },
+  "python_version": "3.9.10",
+  "data_source": "https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko",
+  "data_paths": {
+    "parquet_files": {
+      "train": "paws-x-ko/train-00000-of-00001.parquet",
+      "validation": "paws-x-ko/validation-00000-of-00001.parquet",
+      "test": "paws-x-ko/test-00000-of-00001.parquet"
+    },
+    "processed_directory": "paws-x-ko/processed",
+    "demo_input": "paws-x-ko/new_input_pairs.tsv"
+  },
+  "reproduction_commands": [
+    "python -m pip install -r requirements.txt",
+    "python prepare_data.py",
+    "python build_vocab.py",
+    "python build_subword_vocab.py",
+    "python run_experiments.py train",
+    "python evaluate_final_gru.py",
+    "python predict_new_pairs.py > model_results/new_input_predictions.tsv"
+  ]
+}
