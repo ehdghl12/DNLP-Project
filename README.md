@@ -65,6 +65,9 @@ python run_experiments.py predict '학교는 늦은 밤에 문을 닫는다.' '�
 ## 4. 주요 결과
 
 동일한 테스트 문장 쌍 1,969개에서 평가했습니다.
+<p align="center">
+  <img src="Source/working.gif" width="2000">
+</p>
 
 | 모델 | Accuracy | Macro-F1 |
 |---|---:|---:|
