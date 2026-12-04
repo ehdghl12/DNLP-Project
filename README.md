@@ -66,14 +66,8 @@ python run_experiments.py predict '학교는 늦은 밤에 문을 닫는다.' '�
 
 동일한 테스트 문장 쌍 1,969개에서 평가했습니다.
 <p align="center">
-  <img src="Source/working.gif" width="2000">
+  <img src="/test_performance.png" width="1000">
 </p>
-
-| 모델 | Accuracy | Macro-F1 |
-|---|---:|---:|
-| Baseline A | 54.85% | 49.44% |
-| GRU-B | **61.40%** | **58.82%** |
-| GRU-C | 56.58% | 51.76% |
 
 원래 어순을 유지한 GRU-B는 어절을 정렬한 GRU-C보다 Accuracy가 4.82%p, Macro-F1이 7.06%p 높았습니다. 어절 겹침이 높은 의미 불일치 24쌍 중 GRU-B는 12쌍을 맞혔고, Baseline A와 GRU-C는 각각 0쌍을 맞혔습니다.
 
