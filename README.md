@@ -10,9 +10,11 @@
 
 `seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](experiment_config.json)
 
-## 2. 사용한 데이터세트, 다운로드 방법
+## DataSet
 
-PAWS-X의 한국어 분할(`ko`)을 사용했습니다. 출처는 [PAWS-X 공식 저장소](https://github.com/google-research-datasets/paws/tree/master/pawsx)와 [Hugging Face 한국어 데이터](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko)입니다.
+[PAWS-X](https://github.com/google-research-datasets/paws/tree/master/pawsx)의 한국어 분할(`ko`)
+<br/>
+[PAWS-X (ko) Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko)
 
 ```sh
 mkdir -p paws-x-ko
