@@ -15,6 +15,7 @@
 <br/>
 [Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko) or
 ```sh
+cd Core
 mkdir -p paws-x-ko
 base="https://huggingface.co/datasets/google-research-datasets/paws-x/resolve/main/ko"
 for split in train validation test; do
