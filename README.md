@@ -11,11 +11,9 @@
 `seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](experiment_config.json)
 
 ## DataSet
-
 [PAWS-X](https://github.com/google-research-datasets/paws/tree/master/pawsx)의 한국어 분할(`ko`)
 <br/>
-[Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko)
-
+[Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko) or
 ```sh
 mkdir -p paws-x-ko
 base="https://huggingface.co/datasets/google-research-datasets/paws-x/resolve/main/ko"
@@ -24,23 +22,18 @@ for split in train validation test; do
   curl -fL "$base/$name" -o "paws-x-ko/$name" || exit 1
 done
 ```
-
 정제 후 학습 46,972쌍, 검증 1,939쌍, 테스트 1,969쌍을 사용했습니다.
 
-## 3. 설치 및 실행 명령어
 
+
+## 실행
 ### 환경 설치
-
-아래 명령은 macOS 또는 Linux의 셸에서 이 저장소의 최상위 폴더에서 실행하시면 됩니다. 결과 재현에 사용한 Python 버전은 **3.9.10**입니다.
-
 ```sh
 python3.9 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
-
 ### 전처리, 어휘 구축, 학습 및 평가
-
 ```sh
 python prepare_data.py
 python build_vocab.py
