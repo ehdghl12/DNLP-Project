@@ -14,7 +14,7 @@
 
 [PAWS-X](https://github.com/google-research-datasets/paws/tree/master/pawsx)의 한국어 분할(`ko`)
 <br/>
-[PAWS-X (ko) Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko)
+[Download](https://huggingface.co/datasets/google-research-datasets/paws-x/tree/main/ko)
 
 ```sh
 mkdir -p paws-x-ko
