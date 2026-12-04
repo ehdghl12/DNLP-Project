@@ -22,7 +22,7 @@ for split in train validation test; do
   curl -fL "$base/$name" -o "paws-x-ko/$name" || exit 1
 done
 ```
-정제 후 학습 46,972쌍, 검증 1,939쌍, 테스트 1,969쌍을 사용했습니다.
+정제 후 `학습 46,972쌍`, `검증 1,939쌍`, `테스트 1,969쌍`을 사용했습니다.
 
 
 
