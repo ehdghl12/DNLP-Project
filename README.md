@@ -4,9 +4,9 @@
 ## 
 본 프로젝트는 어절이 비슷한 문장 쌍에서 원래 어순이 GRU의 분류 성능에 어떤 영향을 주는지에 대해 연구하였습니다.
 비교 모델은 다음과 같습니다.
-* Baseline A | 두 문장의 어절 집합 간 Jaccard 유사도로 판정 
-* GRU-B | 원래 어순을 유지한 BPE 입력과 문장 간 토큰 대응을 활용하는 GRU 
-* GRU-C | 같은 BPE 어휘와 GRU 구조를 사용하고, 각 문장의 어절을 문자열 순서로 정렬
+* Baseline A : 두 문장의 어절 집합 간 Jaccard 유사도로 판정 
+* GRU-B : 원래 어순을 유지한 BPE 입력과 문장 간 토큰 대응을 활용하는 GRU 
+* GRU-C : 같은 BPE 어휘와 GRU 구조를 사용하고, 각 문장의 어절을 문자열 순서로 정렬
 
 `seed 42` `6 Epoch` `검증 Macro-F1으로 임계값·체크포인트 선택`[experiment_config.json](Core/experiment_config.json)
 
@@ -23,7 +23,7 @@ for split in train validation test; do
   curl -fL "$base/$name" -o "paws-x-ko/$name" || exit 1
 done
 ```
-정제 후 `학습 46,972쌍`, `검증 1,939쌍`, `테스트 1,969쌍`을 사용했습니다.
+정제 후 `학습 46,972쌍`, `검증 1,939쌍`, `테스트 1,969쌍`을 사용하였습니다.
 
 
 
@@ -56,7 +56,7 @@ python evaluate_final_gru.py
 python predict_new_pairs.py > model_results/new_input_predictions.tsv
 ```
 
-문장 한 쌍을 직접 입력하실 수도 있습니다.
+문장 한 쌍을 직접 입력해볼 수도 있습니다.
 
 ```sh
 python run_experiments.py predict '학교는 늦은 밤에 문을 닫는다.' '늦은 밤, 학교는 문을 닫는다.' --model all
